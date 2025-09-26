@@ -6,8 +6,6 @@
  * This file defines a Genkit flow that takes user's height and current BMI as input,
  * calculates an ideal weight range for a normal BMI, and provides personalized recommendations
  * on how to achieve it.
- *
- * @module ideal-weight-recommendations
  */
 
 import {ai} from '@/ai/genkit';
@@ -16,12 +14,12 @@ import {z} from 'genkit';
 const IdealWeightRecommendationsInputSchema = z.object({
   heightCm: z
     .number()
-    .describe('The user`s height in centimeters')
+    .describe("The user's height in centimeters")
     .min(50, 'Height must be at least 50 cm')
     .max(300, 'Height must be no more than 300 cm'),
   currentBmi: z
     .number()
-    .describe('The user`s current BMI')
+    .describe("The user's current BMI")
     .min(10, 'BMI must be at least 10')
     .max(50, 'BMI must be no more than 50'),
 });
