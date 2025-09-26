@@ -7,11 +7,7 @@
  * calculates an ideal weight range for a normal BMI, and provides personalized recommendations
  * on how to achieve it.
  *
- * @exports {
- *   idealWeightRecommendations: (input: IdealWeightRecommendationsInput) => Promise<IdealWeightRecommendationsOutput>;
- *   IdealWeightRecommendationsInput: z.infer<typeof IdealWeightRecommendationsInputSchema>;
- *   IdealWeightRecommendationsOutput: z.infer<typeof IdealWeightRecommendationsOutputSchema>;
- * }
+ * @module ideal-weight-recommendations
  */
 
 import {ai} from '@/ai/genkit';
