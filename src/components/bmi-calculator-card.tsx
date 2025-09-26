@@ -33,10 +33,10 @@ const imperialSchema = z.object({
 });
 
 type FormValues = {
-  weight?: number;
-  height?: number;
-  feet?: number;
-  inches?: number;
+  weight?: number | '';
+  height?: number | '';
+  feet?: number | '';
+  inches?: number | '';
 };
 
 export default function BmiCalculatorCard() {
@@ -50,10 +50,10 @@ export default function BmiCalculatorCard() {
   const form = useForm<FormValues>({
     resolver: zodResolver(currentSchema),
     defaultValues: {
-      weight: undefined,
-      height: undefined,
-      feet: undefined,
-      inches: undefined,
+      weight: '',
+      height: '',
+      feet: '',
+      inches: '',
     },
   });
 
@@ -69,11 +69,11 @@ export default function BmiCalculatorCard() {
     let heightCm: number;
 
     if (unit === 'metric' && data.weight && data.height) {
-      bmi = calculateBmiMetric(data.weight, data.height);
-      heightCm = data.height;
-    } else if (unit === 'imperial' && data.weight && data.feet && data.inches !== undefined) {
-      bmi = calculateBmiImperial(data.weight, data.feet, data.inches);
-      heightCm = (data.feet * 12 + data.inches) * 2.54;
+      bmi = calculateBmiMetric(Number(data.weight), Number(data.height));
+      heightCm = Number(data.height);
+    } else if (unit === 'imperial' && data.weight && data.feet && data.inches !== undefined && data.inches !== '') {
+      bmi = calculateBmiImperial(Number(data.weight), Number(data.feet), Number(data.inches));
+      heightCm = (Number(data.feet) * 12 + Number(data.inches)) * 2.54;
     } else {
       return;
     }
